@@ -1350,4 +1350,6 @@
     <string name="special_key_import_result">新增 %1$d 個，更新 %2$d 個</string>
     <!-- Special key panel: list edit hint -->
     <string name="crown_store_my_empty_message">可以在這裡匯入設定檔，或在串流中開啟「Crown → 切換配置 → 佈局」並新增。</string>
+    <string name="game_menu_reset_viewport">還原畫面</string>
+    <string name="game_menu_reset_viewport_summary">雙指捏合縮放，放大後雙指拖動畫面。</string>
 </resources>
