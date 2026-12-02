@@ -1687,6 +1687,13 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
                 DEFAULT_DUALSENSE_DIRECT_BLUETOOTH
             )
             config.onscreenController = prefs.getBoolean(ONSCREEN_CONTROLLER_PREF_STRING, ONSCREEN_CONTROLLER_DEFAULT)
+            // kaku fork: turn Crown on once so the seeded "远程桌面" buttons show without hunting for the toggle.
+            if (!prefs.getBoolean("kaku_crown_default_on_v1", false)) {
+                prefs.edit()
+                    .putBoolean(ONSCREEN_KEYBOARD_PREF_STRING, true)
+                    .putBoolean("kaku_crown_default_on_v1", true)
+                    .apply()
+            }
             config.enableCrownFeatures = prefs.getBoolean(ONSCREEN_KEYBOARD_PREF_STRING, ONSCREEN_KEYBOARD_DEFAULT)
             config.onscreenKeyboard = config.enableCrownFeatures
             config.oscLayout = prefs.getString("list_osc_layout", "xbox") ?: "xbox"

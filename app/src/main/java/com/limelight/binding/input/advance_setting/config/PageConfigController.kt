@@ -141,6 +141,10 @@ class PageConfigController(private val controllerManager: ControllerManager, pri
             controllerManager.superConfigDatabaseHelper!!.insertConfig(contentValues)
             configIds = controllerManager.superConfigDatabaseHelper!!.queryAllConfigIds()
         }
+        RemoteDesktopCrownSeed.seedIfNeeded(context, controllerManager.superConfigDatabaseHelper!!, preferences)?.let { seededId ->
+            preferences.edit().putLong(CURRENT_CONFIG_KEY, seededId).apply()
+            configIds = controllerManager.superConfigDatabaseHelper!!.queryAllConfigIds()
+        }
         configNames.clear()
         for (configId in configIds) {
             val name = controllerManager.superConfigDatabaseHelper!!.queryConfigAttribute(configId, COLUMN_STRING_CONFIG_NAME, "default") as String
